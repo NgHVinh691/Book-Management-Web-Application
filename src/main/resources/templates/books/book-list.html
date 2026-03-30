@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="vi" xml:lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sách</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #e3f2fd, #f5f5f5);
+        }
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+        .page-header {
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0d47a1, #1976d2);
+            color: #fff;
+            padding: 20px 24px;
+            box-shadow: 0 12px 30px rgba(13, 71, 161, 0.25);
+        }
+        .page-header h2 {
+            margin: 0;
+            font-weight: 600;
+        }
+        .page-header small {
+            opacity: 0.9;
+        }
+        .table-card {
+            margin-top: 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        .table thead th {
+            vertical-align: middle;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+        .table tbody tr:hover {
+            background-color: rgba(25, 118, 210, 0.04);
+        }
+        .book-title {
+            font-weight: 600;
+            color: #0d47a1;
+        }
+        .book-category {
+            font-size: 0.85rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background-color: #e3f2fd;
+            color: #0d47a1;
+        }
+        .price-badge {
+            font-weight: 600;
+            color: #2e7d32;
+        }
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .image-cell img {
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        .image-placeholder {
+            font-size: 0.85rem;
+            color: #9e9e9e;
+            font-style: italic;
+        }
+        @media (max-width: 768px) {
+            .page-wrapper {
+                margin: 16px auto;
+                padding: 0 8px;
+            }
+            .page-header {
+                padding: 16px 18px;
+            }
+            .table-responsive {
+                border-radius: 0 0 16px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <h2>
+                    <i class="bi bi-bookshelf me-2"></i>
+                    Quản lý danh sách sách
+                </h2>
+                <small>Quản lý kho sách, chỉnh sửa và thêm sách mới.</small>
+            </div>
+            <div class="d-flex gap-2">
+                <a sec:authorize="hasAuthority('ADMIN')" href="/books/add" class="btn btn-success btn-icon">
+                    <i class="bi bi-plus-lg"></i>
+                    Thêm sách mới
+                </a>
+                <form th:action="@{/logout}" method="post" class="d-inline" sec:authorize="isAuthenticated()">
+                    <button type="submit" class="btn btn-outline-light btn-sm btn-icon">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Đăng xuất
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card table-card">
+            <div class="table-responsive">
+                <table class="table mb-0 align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tiêu đề</th>
+                            <th>Tác giả</th>
+                            <th>Giá</th>
+                            <th>Thể loại</th>
+                            <th class="text-center">Hình ảnh</th>
+                            <th sec:authorize="hasAuthority('ADMIN')" class="text-center">Hành động</th>
+                            <th sec:authorize="hasAuthority('USER')" class="text-center">Giỏ hàng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="book : ${books}">
+                            <td class="book-title" th:text="${book.title}"></td>
+                            <td th:text="${book.author}"></td>
+                            <td class="price-badge" th:text="${book.price}"></td>
+                            <td>
+                                <span class="book-category" th:text="${book.category}"></span>
+                            </td>
+                            <td class="text-center image-cell">
+                                <img th:if="${book.image != null}" th:src="@{'/images/' + ${book.image}}" alt="Ảnh sách" style="width: 80px; height: 100px; object-fit: cover;">
+                                <span th:if="${book.image == null}" class="image-placeholder">Chưa có ảnh</span>
+                            </td>
+                            <td sec:authorize="hasAuthority('ADMIN')" class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a th:href="@{/books/edit/{id}(id=${book.id})}" class="btn btn-warning btn-sm btn-icon">
+                                        <i class="bi bi-pencil-square"></i>
+                                        Sửa
+                                    </a>
+                                    <form th:action="@{/books/delete/{id}(id=${book.id})}" method="post" onsubmit="return confirm('Bạn chắc chắn muốn xóa?')">
+                                        <button type="submit" class="btn btn-danger btn-sm btn-icon">
+                                            <i class="bi bi-trash3"></i>
+                                            Xóa
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                            <td sec:authorize="hasAuthority('USER')" class="text-center">
+                                <form th:action="@{/cart/add}" method="post" class="d-inline">
+                                    <input type="hidden" name="bookId" th:value="${book.id}">
+                                    <input type="hidden" name="quantity" value="1">
+                                    <button type="submit" class="btn btn-primary btn-sm btn-icon">
+                                        <i class="bi bi-cart-plus"></i>
+                                        Thêm vào giỏ
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
