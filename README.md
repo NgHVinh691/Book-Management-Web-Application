@@ -1,10 +1,10 @@
 # 📚 Book Management System - QA & Testing Focus
 
-## 🎯 Giới thiệu dự án (Project Overview)
-Đây là một ứng dụng Web quản lý cửa hàng sách được phát triển bằng **Java Spring Boot**. 
-Bên cạnh việc xây dựng các tính năng cốt lõi, Repository này đặc biệt nhấn mạnh vào **quy trình đảm bảo chất lượng (QA)** và **kỹ năng kiểm thử (Software Testing)** nhằm đảm bảo tính ổn định, bảo mật và trải nghiệm người dùng tốt nhất.
+## 🎯 Project Overview
+This is a Book Store Management Web Application built with **Java Spring Boot**. 
+While it includes core backend and frontend features, this repository specifically highlights the **Quality Assurance (QA) and Software Testing** processes implemented to ensure system stability, security, and a seamless user experience.
 
-## 🛠️ Công nghệ sử dụng (Tech Stack & Testing Tools)
+## 🛠️ Tech Stack & Testing Tools
 * **Backend:** Java 21, Spring Boot, Spring Security, Spring Data JPA.
 * **Frontend:** Thymeleaf, HTML/CSS, Bootstrap.
 * **Database:** MySQL.
@@ -12,35 +12,35 @@ Bên cạnh việc xây dựng các tính năng cốt lõi, Repository này đ�
 
 ---
 
-## 🧪 Phạm vi & Chiến lược Kiểm thử (Testing Scope & Strategies)
+## 🧪 Testing Scope & Strategies
 
-Trong dự án này, mình đóng vai trò là Developer kiêm QA Tester, thực hiện kiểm thử toàn diện từ giao diện (UI) đến cơ sở dữ liệu (Database). Dưới đây là các phương pháp kiểm thử đã áp dụng:
+In this project, I acted as both Developer and QA Tester, performing end-to-end testing from the UI layer down to the database. Below are the key testing methodologies applied:
 
-### 1. Manual & Functional Testing (Kiểm thử chức năng thủ công)
-Thực hiện kiểm thử hộp đen (Black-box testing) trên các luồng nghiệp vụ cốt lõi:
-* **User Authentication:** Kiểm tra kỹ các trường hợp đăng nhập đúng/sai, quên mật khẩu, mã hóa mật khẩu (Bcrypt).
-* **Role-based Access Control (RBAC):** Phân quyền nghiêm ngặt giữa `ADMIN` (thêm/sửa/xóa sách, quản lý danh mục) và `USER` (xem sách, thêm vào giỏ hàng). Kiểm tra các trường hợp cố tình truy cập URL trái phép (Unauthorized Access - 403).
-* **Shopping Cart Flow:** Kiểm thử luồng thêm sản phẩm vào giỏ, cập nhật số lượng, và thanh toán (Checkout).
+### 1. Manual & Functional Testing
+Executed black-box testing on core business flows:
+* **User Authentication:** Rigorously tested login success/failure scenarios, password recovery, and password encryption (Bcrypt).
+* **Role-based Access Control (RBAC):** Verified strict authorization between `ADMIN` (manage books, categories, users) and `USER` (browse, add to cart). Tested Unauthorized Access (403 Error) scenarios by attempting to bypass URL restrictions.
+* **Shopping Cart & Checkout Flow:** Tested adding items, updating quantities, and simulating the checkout process.
 
-### 2. Database & Data Integrity Testing (Kiểm thử Cơ sở dữ liệu)
-Không chỉ test trên giao diện, mình sử dụng **MySQL Workbench** để viết các câu lệnh SQL nhằm:
-* Kiểm tra tính nhất quán của dữ liệu (Data Consistency) sau khi thực hiện thao tác CRUD (Create, Read, Update, Delete) trên giao diện.
-* Xác minh các ràng buộc khóa ngoại (Foreign Keys) giữa bảng `Users`, `Roles`, `Books`, và `Categories`.
-* Đảm bảo dữ liệu đơn hàng và số lượng tồn kho được cập nhật chính xác (ACID properties).
+### 2. Database & Data Integrity Testing
+Utilized **MySQL Workbench** to execute SQL queries for backend validation:
+* Verified **Data Consistency** after performing CRUD operations on the frontend.
+* Validated Foreign Key constraints between `Users`, `Roles`, `Books`, and `Categories` tables.
+* Ensured ACID properties were maintained for order data and book inventory updates.
 
-### 3. Unit & Integration Testing (Kiểm thử Đơn vị & Tích hợp)
-* Sử dụng **JUnit 5** và `@SpringBootTest` để viết các test scripts kiểm tra logic nghiệp vụ ở tầng Service.
-* Giả lập dữ liệu (Mocking) để đảm bảo các component hoạt động độc lập và chính xác trước khi tích hợp.
+### 3. Unit & Integration Testing
+* Wrote test scripts using **JUnit 5** and `@SpringBootTest` to validate business logic at the Service layer.
+* Implemented Mocking techniques to ensure components functioned correctly in isolation before integration.
 
-### 4. UI & Validation Testing (Kiểm thử Giao diện & Ràng buộc dữ liệu)
-* Kiểm tra tính phản hồi (Responsive) của các trang Thymeleaf trên các kích thước màn hình khác nhau.
-* Test các trường hợp kiểm tra tính hợp lệ của Form (Form Validation): Bỏ trống các trường bắt buộc, nhập sai định dạng email, nhập số lượng sách âm, v.v.
+### 4. UI & Validation Testing
+* Conducted responsive testing across various screen sizes for Thymeleaf views.
+* Performed **Form Validation Testing**: Checked mandatory fields, invalid email formats, negative book quantities, and SQL injection prevention.
 
 ---
 
-## 🚀 Hướng dẫn cài đặt (How to run)
-1.  Clone repository này: `git clone https://github.com/NgHVinh691/Book-Management-Web-Application.git`
-2.  Tạo database trong MySQL với tên `bookstore_db`.
-3.  Cập nhật thông tin username/password của MySQL trong file `src/main/resources/application.properties`.
-4.  Chạy ứng dụng thông qua class `BookstoreApplication.java` hoặc dùng lệnh `mvn spring-boot:run`.
-5.  Truy cập hệ thống tại: `http://localhost:8080`
+## 🚀 How to Run
+1. Clone this repository: `git clone https://github.com/NgHVinh691/Book-Management-Web-Application.git`
+2. Create a MySQL database named `bookstore_db`.
+3. Update your MySQL username and password in `src/main/resources/application.properties`.
+4. Run the application via `BookstoreApplication.java` or use the command `mvn spring-boot:run`.
+5. Access the application at: `http://localhost:8080`
